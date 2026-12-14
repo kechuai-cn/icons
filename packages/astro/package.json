@@ -1,0 +1,18 @@
+{
+  "name": "@kechuai/icons-astro",
+  "version": "0.1.0",
+  "description": "Astro components for AI / LLM brand icons, with per-icon imports.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./*": "./src/icons/*.astro",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "astro": ">=4"
+  }
+}

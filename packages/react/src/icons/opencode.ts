@@ -1,0 +1,3 @@
+import { createIcon } from '../runtime.js';
+
+export default createIcon({"fill":"currentColor","fillRule":"evenodd","height":"1em","style":"flex:none;line-height:1","viewBox":"0 0 24 24","width":"1em","xmlns":"http://www.w3.org/2000/svg"}, "<title>opencode</title><path d=\"M16 6H8v12h8V6zm4 16H4V2h16v20z\"></path>", "Opencode");

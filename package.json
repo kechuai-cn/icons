@@ -1,0 +1,23 @@
+{
+  "name": "kechuai-icons-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI / LLM brand icons: raw SVG source, framework packages and an Astro documentation site.",
+  "license": "MIT",
+  "scripts": {
+    "generate": "pnpm --filter @kechuai/icons-build generate",
+    "build:packages": "pnpm --filter @kechuai/icons-vanilla build && pnpm --filter @kechuai/icons-react build && pnpm --filter @kechuai/icons-vue build",
+    "build": "pnpm generate && pnpm build:packages && pnpm --filter @kechuai/icons-docs build",
+    "dev": "pnpm generate && pnpm build:packages && pnpm --filter @kechuai/icons-docs dev",
+    "preview": "pnpm --filter @kechuai/icons-docs preview",
+    "typecheck": "pnpm generate && pnpm --filter @kechuai/icons-vanilla typecheck && pnpm --filter @kechuai/icons-react typecheck && pnpm --filter @kechuai/icons-vue typecheck && pnpm build:packages && pnpm --filter @kechuai/icons-docs check"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

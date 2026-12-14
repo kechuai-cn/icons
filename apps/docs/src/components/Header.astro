@@ -1,0 +1,22 @@
+---
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Kechuai Icons 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2.75 20.5 7v10L12 21.25 3.5 17V7z" stroke-linejoin="round"></path>
+          <path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5z" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <span class="brand-name">Kechuai <strong>Icons</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>图标库</a>
+      <a href="/docs/" aria-current={path.startsWith('/docs') ? 'page' : undefined}>使用文档</a>
+      <a href="https://github.com/kechuai-cn/icons" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>

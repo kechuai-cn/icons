@@ -1,0 +1,3 @@
+import { createIcon } from '../runtime.js';
+
+export default createIcon({"fill":"currentColor","fill-rule":"evenodd","height":"1em","style":"flex:none;line-height:1","viewBox":"0 0 24 24","width":"1em","xmlns":"http://www.w3.org/2000/svg"}, "<title>Vercel</title><path d=\"M12 0l12 20.785H0L12 0z\"></path>", "Vercel");

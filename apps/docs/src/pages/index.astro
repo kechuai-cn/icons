@@ -1,0 +1,153 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { icons as allIcons } from '@kechuai/icons-vanilla/metadata';
+import { getIcon } from '@kechuai/icons-vanilla';
+import OpenAI from '@kechuai/icons-astro/openai';
+import ClaudeColor from '@kechuai/icons-astro/claude-color';
+import DeepSeek from '@kechuai/icons-astro/deepseek';
+import '../styles/global.css';
+
+const icons = [...allIcons].sort((a, b) => a.id.localeCompare(b.id));
+const brandCount = new Set(icons.map((icon) => icon.base)).size;
+const counts = { all: icons.length, base: 0, color: 0, text: 0, brand: 0 };
+for (const icon of icons) {
+  if (icon.variant === '') counts.base += 1;
+  else if (icon.variant.startsWith('brand')) counts.brand += 1;
+  else if (icon.variant.startsWith('text')) counts.text += 1;
+  else counts.color += 1;
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kechuai Icons · AI / LLM 品牌图标库</title>
+    <meta name="description" content="收录 AI / LLM 品牌图标，支持原生 JS、React、Vue 与 Astro 按需导入。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <Header />
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">AI / LLM BRAND ICONS</div>
+          <h1>一套图标，<span class="gradient-text">四种框架</span>按需使用</h1>
+          <p class="hero-desc">
+            收录 {icons.length} 个 AI 与大模型品牌图标，覆盖基础、彩色、文字与品牌变体。
+            按名称单独导入，构建工具只会打包你真正用到的图标。
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>{icons.length}</strong><span>个图标</span></div>
+            <div class="stat"><strong>{brandCount}</strong><span>个品牌</span></div>
+            <div class="stat"><strong>4</strong><span>种接入方式</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="#gallery">浏览图标</a>
+            <a class="button secondary" href="/docs/">查看使用文档</a>
+          </div>
+          <div class="hero-samples" aria-hidden="true">
+            <OpenAI size={30} />
+            <ClaudeColor size={30} />
+            <DeepSeek size={30} />
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="gallery-head">
+          <div>
+            <h2>图标库</h2>
+            <p>点击任意图标，查看四种框架的导入代码</p>
+          </div>
+          <div class="result-count"><strong id="result-count">{icons.length}</strong> 个结果</div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16.5 16.5 4 4" stroke-linecap="round"></path>
+            </svg>
+            <input id="search" type="search" placeholder="搜索品牌名，例如 openai / claude / text" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-group" role="group" aria-label="按变体筛选">
+            <button type="button" class="filter is-active" data-filter="all">全部 <span>{counts.all}</span></button>
+            <button type="button" class="filter" data-filter="base">基础 <span>{counts.base}</span></button>
+            <button type="button" class="filter" data-filter="color">彩色 <span>{counts.color}</span></button>
+            <button type="button" class="filter" data-filter="text">文字 <span>{counts.text}</span></button>
+            <button type="button" class="filter" data-filter="brand">品牌 <span>{counts.brand}</span></button>
+          </div>
+        </div>
+
+        <div class="icon-grid">
+          {
+            icons.map((icon) => (
+              <button
+                type="button"
+                class="icon-card"
+                data-id={icon.id}
+                data-base={icon.base}
+                data-variant={icon.variant || 'base'}
+                data-name={icon.name}
+                data-title={icon.title}
+                data-viewbox={icon.viewBox}
+                data-search={`${icon.id} ${icon.title} ${icon.base} ${icon.variant}`.toLowerCase()}
+                aria-label={`查看 ${icon.id} 详情`}
+              >
+                <div class="icon-preview" set:html={getIcon(icon.id)}></div>
+                <div class="icon-label">{icon.id}</div>
+                {icon.variant && <div class="icon-badge">{icon.variant}</div>}
+              </button>
+            ))
+          }
+        </div>
+        <div class="empty-state" id="empty-state" hidden>没有匹配的图标，试试其他关键词。</div>
+      </section>
+    </main>
+
+    <Footer />
+
+    <div class="modal" id="detail" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+        <div class="detail-top">
+          <div class="detail-preview" id="detail-preview"></div>
+          <div class="detail-info">
+            <h2 id="detail-title"></h2>
+            <p id="detail-subtitle"></p>
+            <div class="detail-tags" id="detail-tags"></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <h3>同一品牌的其他变体</h3>
+          <div class="variant-list" id="variant-list"></div>
+        </div>
+        <div class="detail-section">
+          <div class="code-head">
+            <h3>按需导入</h3>
+            <div class="framework-tabs" id="framework-tabs">
+              <button type="button" class="is-active" data-framework="vanilla">原生 JS</button>
+              <button type="button" data-framework="react">React</button>
+              <button type="button" data-framework="vue">Vue</button>
+              <button type="button" data-framework="astro">Astro</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <button type="button" class="copy-btn" id="copy-code">复制</button>
+            <pre><code id="detail-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/gallery.js';
+    </script>
+  </body>
+</html>

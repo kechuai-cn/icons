@@ -1,0 +1,14 @@
+{
+  "name": "@kechuai/icons-core",
+  "version": "0.1.0",
+  "description": "Source SVG files for the Kechuai icon collection.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "src/svg"
+  ],
+  "exports": {
+    "./svg/*": "./src/svg/*",
+    "./package.json": "./package.json"
+  }
+}

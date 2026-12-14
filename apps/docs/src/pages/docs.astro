@@ -1,0 +1,154 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>使用文档 · Kechuai Icons</title>
+    <meta name="description" content="Kechuai Icons 在原生 JS、React、Vue 与 Astro 项目中的按需导入用法。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <Header />
+
+    <main class="doc">
+      <div class="doc-hero">
+        <h1>使用文档</h1>
+        <p>
+          图标源文件集中存放在 <code>packages/core/src/svg/</code>，由生成器输出 TS 源码（Astro 包为 <code>.astro</code> 组件），再经 <code>tsc</code> 构建到各包的 <code>dist/</code>。
+          每个图标都是单独的文件，使用子路径导入即可实现按需加载。
+        </p>
+      </div>
+
+      <section class="doc-section">
+        <h2>安装</h2>
+        <p>按项目类型选择对应的包；三个组件包把框架本体声明为 peer dependency，不会重复安装框架。</p>
+        <div class="code-block">
+          <pre><code>pnpm add @kechuai/icons-vanilla # 原生 JS / 任意框架，拿到 SVG 字符串
+pnpm add @kechuai/icons-react react
+pnpm add @kechuai/icons-vue vue
+pnpm add @kechuai/icons-astro astro</code></pre>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>按需导入</h2>
+        <p>导入路径就是图标文件名（去掉 <code>.svg</code>），例如 <code>openai</code>、<code>claude-color</code>、<code>alibaba-text-cn</code>。所有包都标记了 <code>sideEffects: false</code>，打包器只会保留实际引用的图标。</p>
+
+        <h3>原生 JS / 任意框架</h3>
+        <div class="code-block">
+          <pre><code>import openai from '@kechuai/icons-vanilla/openai';
+
+// 直接得到完整的 SVG 字符串
+document.body.insertAdjacentHTML('beforeend', openai);</code></pre>
+        </div>
+
+        <h3>React</h3>
+        <div class="code-block">
+          <pre><code>import OpenAI from '@kechuai/icons-react/openai';
+import ClaudeColor from '@kechuai/icons-react/claude-color';
+
+export function Example() &#123;
+  return (
+    &lt;&gt;
+      &lt;OpenAI size=&#123;24&#125; /&gt;
+      &lt;ClaudeColor size="2rem" color="currentColor" /&gt;
+    &lt;/&gt;
+  );
+&#125;</code></pre>
+        </div>
+
+        <h3>Vue 3</h3>
+        <div class="code-block">
+          <pre><code>&lt;script setup&gt;
+import OpenAI from '@kechuai/icons-vue/openai';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;OpenAI :size="24" /&gt;
+&lt;/template&gt;</code></pre>
+        </div>
+
+        <h3>Astro</h3>
+        <div class="code-block">
+          <pre><code>---
+import OpenAI from '@kechuai/icons-astro/openai';
+---
+
+&lt;OpenAI size=&#123;24&#125; /&gt;</code></pre>
+        </div>
+
+        <div class="callout">
+          组件均接受 <code>size</code>（设置 <code>font-size</code>，图标按 em 缩放）、<code>color</code>（覆盖继承的 <code>currentColor</code>）以及任意 SVG 属性；其余属性会透传到根 <code>&lt;svg&gt;</code> 元素。
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>图标清单与批量读取</h2>
+        <p>需要枚举图标或按名称动态读取时，可以使用核心包的元数据与查找函数。注意这会引入全部图标，不适合按需场景。</p>
+        <div class="code-block">
+          <pre><code>import &#123; icons &#125; from '@kechuai/icons-vanilla/metadata';
+import &#123; getIcon, hasIcon &#125; from '@kechuai/icons-vanilla';
+
+icons.filter((icon) =&gt; icon.variant === 'color');
+getIcon('openai');   // SVG 字符串，找不到时返回 null
+hasIcon('openai');   // boolean</code></pre>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>命名与变体</h2>
+        <p>文件名即图标 id，后缀表示变体；组件名由 id 转成 PascalCase，例如 <code>alibaba-text-cn</code> 对应 <code>AlibabaTextCn</code>。</p>
+        <table>
+          <thead>
+            <tr><th>后缀</th><th>含义</th><th>示例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>无</td><td>基础单色图标，使用 <code>currentColor</code></td><td><code>openai</code></td></tr>
+            <tr><td><code>-color</code></td><td>品牌彩色版</td><td><code>claude-color</code></td></tr>
+            <tr><td><code>-text</code></td><td>品牌文字 logo</td><td><code>openai-text</code></td></tr>
+            <tr><td><code>-text-cn</code></td><td>中文文字 logo</td><td><code>alibaba-text-cn</code></td></tr>
+            <tr><td><code>-brand</code> / <code>-brand-color</code></td><td>品牌专用变体</td><td><code>ai21-brand-color</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc-section">
+        <h2>添加或更新图标</h2>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <strong>1. 放入源文件</strong>
+            <p>把 SVG 放到 <code>packages/core/src/svg/&lt;id&gt;.svg</code>。基础图标使用 <code>viewBox="0 0 24 24"</code> 与 <code>currentColor</code>；文字图标保留自身比例。</p>
+          </div>
+          <div class="doc-card">
+            <strong>2. 重新生成</strong>
+            <p>运行 <code>pnpm generate</code>，重新生成各包的 TS / Astro 源码与元数据；不要手动修改生成目录。</p>
+          </div>
+          <div class="doc-card">
+            <strong>3. 验证</strong>
+            <p>运行 <code>pnpm build</code>：先用 <code>tsc</code> 将各包编译到 <code>dist/</code>，再生成静态站点；确认无误后提交。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>部署文档站</h2>
+        <p>文档站是纯静态 Astro 项目，产物位于 <code>apps/docs/dist/</code>，可直接托管到 Cloudflare Pages、GitHub Pages 或任意静态服务器。</p>
+        <div class="code-block">
+          <pre><code>pnpm install
+pnpm build          # = generate + 各包 tsc 构建 + 文档站 astro build
+pnpm dev            # 本地开发
+pnpm preview        # 本地预览构建产物</code></pre>
+        </div>
+        <p>静态托管配置：构建命令 <code>pnpm build</code>，输出目录 <code>apps/docs/dist</code>。Node 版本要求 ≥ 20，包管理器为 pnpm 12。</p>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>

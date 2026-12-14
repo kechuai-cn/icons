@@ -1,0 +1,10 @@
+{
+  "name": "@kechuai/icons-build",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal generator: turns packages/core/src/svg into framework packages and metadata.",
+  "scripts": {
+    "generate": "node src/index.js"
+  }
+}

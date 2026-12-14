@@ -1,0 +1,10 @@
+---
+const { size, color, class: className, style, ...rest } = Astro.props;
+const styles = [
+  "flex:none;line-height:1",
+  size ? `font-size:${typeof size === 'number' ? `${size}px` : size}` : '',
+  color ? `color:${color}` : '',
+  typeof style === 'string' ? style : '',
+].filter(Boolean).join(';');
+---
+<svg height="1em" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg" {...rest} class={className} style={styles} set:html={"<title>AMD Radeon Cloud</title><g clip-path=\"url(#lobe-icons-amd-radeon-cloud-_R_0_)\"><path clip-rule=\"evenodd\" d=\"m.197 0 6.538 6.539h10.719v10.717L24 23.795V0zm6.53 7.85L0 14.57V24h9.419l6.726-6.736H6.727z\" fill=\"#ed1c24\" fill-rule=\"evenodd\"></path></g><defs><clipPath id=\"lobe-icons-amd-radeon-cloud-_R_0_\"><path d=\"M0 0h24v24H0z\" fill=\"#fff\"></path></clipPath></defs>"} />
